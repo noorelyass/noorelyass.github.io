@@ -3,681 +3,318 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Noor Elyass — Computer Science & Mathematical Sciences</title>
-<meta name="description" content="Noor Elyass — CS & Math student at the University of Toronto. Software Engineer Intern at Shopify." />
+<title>Noor Elyass · Software Engineer</title>
+<meta name="description" content="Noor Elyass, software engineer building ML and ads systems. Software Engineer Intern at Shopify, CS &amp; Math at the University of Toronto." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #f5f1ea;
-    --bg-alt: #ede7dc;
-    --ink: #1a1a1a;
-    --ink-soft: #5a5a58;
-    --rule: #d9d3c7;
-    --accent: #2d4a35;
+    --bg: #ECEBE6; --card: #F6F5F1; --ink: #111111; --ink-2: #3A3A36; --ink-3: #55554F;
+    --rule: #C9C8C1; --rule-2: #A9A8A1; --accent: #2449D8;
+    --serif: 'Instrument Serif', Georgia, serif; --sans: 'Inter', system-ui, sans-serif;
+    --ease: cubic-bezier(.2,.9,.2,1);
+    --pad: 56px;
   }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--ink); } a:hover { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 32px var(--pad) 64px; }
+  .label { margin: 0; padding-bottom: 16px; border-bottom: 1px solid var(--ink); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+  .eyebrow { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .chip { font-size: 12px; color: var(--ink-3); border: 1px solid var(--rule); border-radius: 100px; padding: 3px 10px; }
 
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 300;
-    font-size: 18px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
+  /* The balloon: serif headings swell into italics */
+  .balloon { font-family: var(--serif); font-weight: 400; margin: 0; font-size: var(--b); letter-spacing: -.01em; transform-origin: left bottom;
+    transition: font-size .5s var(--ease), letter-spacing .5s var(--ease), transform .5s var(--ease); }
+  .hot { font-size: calc(var(--b) * 1.35); font-style: italic; letter-spacing: -.03em; transform: skewX(-3deg); }
 
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.35;
-    z-index: 1;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+  /* Header + hero */
+  header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px 24px; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+  header nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  .hero { padding-top: 96px; }
+  .hero h1 { --b: clamp(64px, 11.5vw, 168px); line-height: .9; }
+  .hero h1:hover { font-size: calc(var(--b) * 1.2); font-style: italic; letter-spacing: -.03em; }
+  .hero-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px; margin-top: 32px; }
+  .pitch { max-width: 620px; }
+  .pitch p { margin: 0; font-size: 22px; line-height: 1.45; }
+  .pitch p + p { margin-top: 12px; font-size: 17px; line-height: 1.5; color: var(--ink-3); }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+  .btns a { text-decoration: none; border: 1px solid var(--rule-2); padding: 12px 20px; border-radius: 100px; }
+  .btns a.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 500; }
+  .btns a.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.72em; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+  /* Fisheye index */
+  .index-wrap { display: flex; flex-wrap: wrap; gap: 48px; padding-top: 120px; align-items: flex-end; }
+  .index { --r: clamp(34px, 5vw, 64px); flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; }
+  .row { display: flex; align-items: baseline; gap: 24px; text-decoration: none; color: var(--ink); font-family: var(--serif); font-size: var(--r); line-height: 1.02; letter-spacing: -.01em; transform-origin: left center;
+    transition: font-size .5s var(--ease), opacity .4s, letter-spacing .5s var(--ease), transform .5s var(--ease); }
+  .row .num { font-family: var(--sans); font-size: 12px; letter-spacing: .04em; color: var(--ink-3); width: 28px; flex-shrink: 0; font-style: normal; }
+  .row:hover { color: var(--ink); }
+  .index:hover .row, .index:focus-within .row { font-size: calc(var(--r) * .66); opacity: .28; }
+  .index .row:is(:hover, :focus-visible) { font-size: calc(var(--r) * 2); opacity: 1; font-style: italic; letter-spacing: -.03em; transform: skewX(-4deg); }
+  .index .row:is(:hover, :focus-visible) + .row, .index .row:has(+ .row:is(:hover, :focus-visible)) { font-size: calc(var(--r) * 1.12); opacity: .55; }
+  .panel { flex: 1 1 300px; max-width: 360px; border-top: 1px solid var(--ink); padding-top: 16px; font-size: 15px; }
+  .panel .role { margin-top: 10px; font-weight: 500; }
+  .panel p { margin: 8px 0 0; color: var(--ink-2); }
+  .panel a { display: inline-block; margin-top: 14px; font-size: 13px; }
 
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 2; }
+  /* Projects carousel */
+  #projects { margin-top: 160px; }
+  .proj-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--ink); }
+  .proj-head .label { padding: 0; border: 0; }
+  .arrows { display: flex; gap: 8px; }
+  .arrows button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule-2); background: transparent; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .arrows button:hover { border-color: var(--ink); }
+  .track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 28px 0 12px; scrollbar-width: thin; }
+  .card { flex: 0 0 min(420px, 85%); scroll-snap-align: start; min-height: 380px; display: flex; flex-direction: column; background: var(--card); border: 1px solid #D6D5CE; border-radius: 16px; padding: 28px; }
+  .card h3 { --b: 40px; margin-top: 14px; line-height: 1.02; }
+  .card:hover h3 { font-size: calc(var(--b) * 1.35); font-style: italic; letter-spacing: -.03em; transform: skewX(-3deg); }
+  .card p { margin: 14px 0 0; color: var(--ink-2); font-size: 15px; }
+  .card .foot { margin-top: auto; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .card .gh { font-size: 13px; margin-left: auto; }
 
-  /* ─── Nav ─── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    padding: 28px 48px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 100;
-    mix-blend-mode: difference;
-    color: #f5f1ea;
-  }
-  nav .brand { font-family: 'Fraunces', serif; font-style: italic; font-size: 18px; }
-  nav ul { display: flex; gap: 32px; list-style: none; }
-  nav a { color: inherit; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; transition: opacity 0.2s; }
-  nav a:hover { opacity: 1; }
+  /* Experience details */
+  #experience { margin-top: 160px; }
+  .job { display: flex; flex-wrap: wrap; gap: 24px 48px; padding: 48px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 24px; }
+  .job-head { flex: 1 1 340px; min-width: 0; }
+  .job-head h3 { --b: clamp(44px, 5vw, 64px); line-height: 1; }
+  .job:hover .job-head h3, .job:target .job-head h3 { font-size: calc(var(--b) * 1.35); font-style: italic; letter-spacing: -.03em; transform: skewX(-3deg); }
+  .meta { margin-top: 14px; font-size: 13px; color: var(--ink-3); }
+  .job-body { flex: 999 1 560px; min-width: 0; max-width: 720px; }
+  .job-body .role { font-weight: 500; }
+  .intro { margin: 10px 0 0; color: var(--ink-2); }
+  .group { margin-top: 22px; }
+  .group .eyebrow + .intro { margin-top: 6px; }
+  .job ul { margin: 10px 0 0; padding-left: 18px; color: var(--ink-2); display: flex; flex-direction: column; gap: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 
-  /* ─── Hero ─── */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 120px 0 80px;
-  }
+  /* Education + skills */
+  .two { display: flex; flex-wrap: wrap; gap: 64px; margin-top: 160px; }
+  .two section { flex: 1 1 420px; min-width: 0; }
+  .two h3 { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.05; margin: 28px 0 0; }
+  .two .degree { margin-top: 10px; font-weight: 500; }
+  .two p { margin: 10px 0 0; color: var(--ink-2); }
+  .two p span { color: var(--ink); }
+  .skill { display: flex; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .skill .k { flex: 0 0 120px; font-size: 13px; color: var(--ink-3); }
 
-  .hero-meta {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 80px;
-    animation: fadeUp 0.9s ease 0.1s backwards;
-  }
+  /* Contact */
+  #contact { margin-top: 200px; padding-top: 48px; border-top: 1px solid var(--ink); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+  #contact h2 { --b: clamp(64px, 9vw, 120px); line-height: .95; }
+  #contact h2:hover { font-size: calc(var(--b) * 1.35); font-style: italic; letter-spacing: -.03em; }
+  .reach { display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+  .reach .email { font-family: var(--serif); font-style: italic; font-size: clamp(24px, 3vw, 32px); }
+  .reach div { display: flex; gap: 20px; flex-wrap: wrap; }
+  footer { margin-top: 64px; display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); }
 
-  h1.display {
-    font-family: 'Fraunces', serif;
-    font-weight: 300;
-    font-size: clamp(56px, 11vw, 168px);
-    line-height: 0.92;
-    letter-spacing: -0.035em;
-    margin-bottom: 48px;
+  /* Phones and touch screens: no hover, so show the effect up front */
+  @media (hover: none) {
+    .index .row:first-child { font-size: calc(var(--r) * 1.6); font-style: italic; letter-spacing: -.03em; transform: skewX(-4deg); }
   }
-  h1.display .italic { font-style: italic; font-weight: 400; }
-  h1.display .accent { color: var(--accent); }
-  h1.display span { display: block; animation: fadeUp 1s ease backwards; }
-  h1.display span:nth-child(1) { animation-delay: 0.2s; }
-  h1.display span:nth-child(2) { animation-delay: 0.4s; padding-left: 18vw; }
-
-  .hero-foot {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    margin-top: auto;
-    padding-top: 80px;
-    border-top: 1px solid var(--rule);
-    animation: fadeUp 1s ease 0.7s backwards;
+  @media (max-width: 700px) {
+    :root { --pad: 20px; }
+    .hero { padding-top: 56px; }
+    .index-wrap { padding-top: 72px; }
+    .pitch p { font-size: 19px; }
   }
-  .hero-foot p { max-width: 38ch; }
-  .hero-foot .right { justify-self: end; text-align: right; line-height: 1.8; }
-  .hero-foot em.hl { font-style: italic; color: var(--accent); }
-  .hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .hero-links a { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 9px 16px; border: 1px solid var(--rule); border-radius: 100px; transition: border-color 0.2s, background 0.2s, color 0.2s; }
-  .hero-links a:hover { border-color: var(--ink); }
-  .hero-links a.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-  .hero-links a.primary:hover { opacity: 0.85; }
-
-  /* ─── Sections ─── */
-  section { padding: 140px 0; position: relative; }
-
-  .section-head {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 48px;
-    margin-bottom: 72px;
-    align-items: baseline;
-  }
-  .section-head h2 {
-    font-family: 'Fraunces', serif;
-    font-weight: 300;
-    font-style: italic;
-    font-size: clamp(40px, 6vw, 72px);
-    line-height: 1;
-    letter-spacing: -0.02em;
-  }
-
-  /* ─── About ─── */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 48px;
-  }
-  .about-body { max-width: 60ch; font-size: 22px; line-height: 1.6; color: var(--ink); }
-  .about-body p + p { margin-top: 1.2em; }
-  .about-body em { color: var(--accent); font-style: italic; }
-
-  /* ─── Experience entries ─── */
-  .entries { display: flex; flex-direction: column; }
-  .entry {
-    display: grid;
-    grid-template-columns: 220px 1fr 180px;
-    gap: 48px;
-    padding: 40px 0;
-    border-top: 1px solid var(--rule);
-    align-items: baseline;
-    transition: padding-left 0.4s ease;
-  }
-  .entry:last-child { border-bottom: 1px solid var(--rule); }
-  .entry:hover { padding-left: 16px; }
-  .entry .org { display: flex; flex-direction: column; gap: 4px; }
-  .entry .org .org-name { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
-  .entry .org .org-loc { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
-  .entry h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2; }
-  .entry h3 .role { display: block; font-style: italic; font-weight: 300; color: var(--ink-soft); font-size: 17px; margin-top: 6px; }
-  .entry .when { text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
-  .entry ul { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
-  .entry ul li { color: var(--ink-soft); font-size: 16px; line-height: 1.55; padding-left: 18px; position: relative; max-width: 62ch; }
-  .entry ul li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
-  .entry .blurb { color: var(--ink-soft); font-size: 16px; line-height: 1.6; max-width: 62ch; margin-top: 16px; }
-  .entry .blurb + ul { margin-top: 14px; }
-  .entry .sub { display: block; margin-top: 32px; color: var(--accent); }
-  .entry .sub + .blurb { margin-top: 8px; }
-  .entry .stack { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .entry .stack span { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); padding: 4px 10px; border: 1px solid var(--rule); border-radius: 100px; }
-
-  /* ─── Education (single block) ─── */
-  .edu {
-    display: grid;
-    grid-template-columns: 220px 1fr 180px;
-    gap: 48px;
-    padding: 40px 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    align-items: baseline;
-  }
-  .edu .org { display: flex; flex-direction: column; gap: 4px; }
-  .edu .org .org-name { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
-  .edu .org .org-loc { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
-  .edu h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 28px; letter-spacing: -0.01em; line-height: 1.2; }
-  .edu h3 .role { display: block; font-style: italic; font-weight: 300; color: var(--ink-soft); font-size: 17px; margin-top: 6px; }
-  .edu .label { display: block; margin-top: 22px; margin-bottom: 8px; }
-  .edu p { color: var(--ink-soft); font-size: 16px; max-width: 62ch; }
-  .edu .when { text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
-
-  /* ─── Projects ─── */
-  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 64px 48px; }
-  .project { display: flex; flex-direction: column; gap: 16px; }
-  .project .num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.15em; }
-  .project h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 30px; line-height: 1.15; letter-spacing: -0.015em; }
-  .project p { color: var(--ink-soft); max-width: 44ch; font-size: 16px; }
-  .project .proj-link { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); align-self: flex-start; padding-bottom: 2px; }
-  .project .proj-link:hover { opacity: 0.7; }
-  .project .stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-  .project .stack span { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); padding: 4px 10px; border: 1px solid var(--rule); border-radius: 100px; }
-
-  /* ─── Skills ─── */
-  .skills-groups { display: flex; flex-direction: column; gap: 56px; }
-  .skills-group .group-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 24px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .skills-group h3 {
-    font-family: 'Fraunces', serif;
-    font-weight: 400;
-    font-style: italic;
-    font-size: 28px;
-    letter-spacing: -0.01em;
-  }
-  .skills-group .count { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-soft); letter-spacing: 0.1em; }
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 12px;
-  }
-  .card {
-    background: var(--bg-alt);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-    cursor: default;
-  }
-  .card:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent);
-    background: #fff;
-  }
-  .card .label {
-    font-family: 'Fraunces', serif;
-    font-weight: 400;
-    font-size: 16px;
-    color: var(--ink);
-    letter-spacing: -0.005em;
-  }
-  .card .meta {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--ink-soft);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  /* ─── Contact ─── */
-  .contact { padding: 180px 0 120px; text-align: center; }
-  .contact .pre { margin-bottom: 32px; display: inline-block; }
-  .contact h2 {
-    font-family: 'Fraunces', serif;
-    font-weight: 300;
-    font-size: clamp(48px, 9vw, 128px);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    margin-bottom: 56px;
-  }
-  .contact h2 .italic { font-style: italic; }
-  .contact a.email {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: clamp(28px, 4vw, 48px);
-    color: var(--accent);
-    text-decoration: none;
-    border-bottom: 1px solid var(--accent);
-    padding-bottom: 6px;
-    transition: opacity 0.2s;
-    word-break: break-word;
-  }
-  .contact a.email:hover { opacity: 0.7; }
-  .contact .socials { margin-top: 64px; display: flex; justify-content: center; flex-wrap: wrap; gap: 32px; }
-  .contact .socials a { color: var(--ink); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: border-color 0.2s; }
-  .contact .socials a:hover { border-color: var(--ink); }
-
-  /* ─── Footer ─── */
-  footer {
-    padding: 32px 48px;
-    border-top: 1px solid var(--rule);
-    display: flex;
-    justify-content: space-between;
-    position: relative;
-    z-index: 2;
-  }
-
-  /* ─── Animations ─── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.9s ease, transform 0.9s ease; }
-  .reveal.in { opacity: 1; transform: translateY(0); }
-
-  /* ─── Responsive ─── */
-  @media (max-width: 768px) {
-    .wrap { padding: 0 24px; }
-    nav { padding: 20px 24px; }
-    nav ul { gap: 16px; }
-    .hero-foot, .section-head, .about-grid { grid-template-columns: 1fr; gap: 24px; }
-    .hero-foot .right { justify-self: start; text-align: left; }
-    .entry, .edu { grid-template-columns: 1fr; gap: 12px; }
-    .entry .when, .edu .when { text-align: left; }
-    .projects { grid-template-columns: 1fr; gap: 48px; }
-    h1.display span:nth-child(2) { padding-left: 0; }
-    footer { padding: 24px; flex-direction: column; gap: 8px; }
-    section { padding: 100px 0; }
-  }
-  @media (max-width: 560px) {
-    nav { padding: 18px 20px; }
-    nav .brand { display: none; }
-    nav ul { width: 100%; justify-content: space-between; gap: 0; }
-    nav a { font-size: 10px; letter-spacing: 0.06em; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
   }
 </style>
 </head>
 <body>
-
-<nav>
-  <span class="brand">N.E</span>
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
 <div class="wrap">
 
-  <!-- HERO -->
-  <header class="hero">
-    <div class="hero-meta">
-      <span class="mono">Portfolio — 2026</span>
-      <span class="mono">Toronto, ON</span>
-    </div>
-
-    <h1 class="display">
-      <span>Noor</span>
-      <span class="italic accent">Elyass.</span>
-    </h1>
-
-    <div class="hero-foot">
-      <div>
-        <p>Software engineer building ML and ads systems, currently at <em class="hl">Shopify</em>. Computer Science &amp; Math at the University of Toronto.</p>
-        <div class="hero-links">
-          <a href="resume.pdf" target="_blank" rel="noopener" class="primary">Resume ↓</a>
-          <a href="https://linkedin.com/in/noorelyass" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/noorelyass" target="_blank" rel="noopener">GitHub</a>
-          <a href="#contact">Email</a>
-        </div>
-      </div>
-      <p class="right mono">Now: SWE Intern, Shopify<br/>Looking for Summer 2027 internships<br/>and new grad roles<br/>Graduating Oct 2027</p>
-    </div>
+  <header>
+    <div>Toronto, ON</div>
+    <div>Graduating Oct 2027</div>
+    <div>Looking for Summer 2027 internships<br>and new grad roles</div>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-head reveal">
-      <span class="mono">01 — About</span>
-      <h2>A bit about me.</h2>
-    </div>
-    <div class="about-grid">
-      <span class="mono reveal">Bio</span>
-      <div class="about-body reveal">
-        <p>I'm a final-year student at U of T pursuing an Honours BSc with a double major in <em>Computer Science</em> and <em>Mathematical Sciences</em>, and a minor in Statistics.</p>
-        <p>Right now I'm a Software Engineer Intern at <em>Shopify</em>, where I shipped Snapchat Ads in Campaign Autopilot, Shopify's AI system for allocating merchant ad budgets, and now work on Shopify Collective (B2B). Before that I did data engineering at <em>TD Bank</em>, capital markets technology at <em>CIBC</em>, machine learning research at the University of Toronto and CAMH, and software engineering at the <em>Qatar Computing Research Institute</em>.</p>
-        <p>I'm drawn to <em>recommendation systems</em>, <em>personalization</em>, <em>applied machine learning</em>, and <em>scalable data infrastructure</em>: the kind of work that scales quietly and makes a difference at the edges where people actually use it.</p>
+  <section class="hero">
+    <h1 class="balloon">Noor Elyass</h1>
+    <div class="hero-row">
+      <div class="pitch">
+        <p>Software engineer building ML and ads systems, currently at Shopify. Computer Science &amp; Math at the University of Toronto.</p>
+        <p>Outside of work, I’m building a sassy little desk robot named Bit, and I co-founded the Sudanese Student Union at U of T.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="section-head reveal">
-      <span class="mono">02 — Experience</span>
-      <h2>Where I've been.</h2>
-    </div>
-    <div class="entries">
-
-      <div class="entry reveal">
-        <div class="org">
-          <span class="org-name">Shopify</span>
-          <span class="org-loc">Toronto, ON</span>
-        </div>
-        <div>
-          <h3>Software Engineer Intern <span class="role">Merchant Marketing (Campaign Autopilot &amp; Shopify Collective)</span></h3>
-          <p class="blurb">I'm in Shopify's Merchant Marketing org, which builds the tools merchants use to find customers and grow their sales. I spent my first stretch on Campaign Autopilot and now work on Shopify Collective.</p>
-
-          <span class="mono sub">Campaign Autopilot · AI-powered ads</span>
-          <p class="blurb">Autopilot is Shopify's AI ads engine. A merchant sets a budget, and Autopilot decides how to split it across Meta, Microsoft, Snapchat, X, and Shopify Messaging, then creates and runs the campaigns for them. Under the hood it's a recommendation problem: picking the right channels and budget split for each merchant, which is exactly the kind of personalization work I care most about.</p>
-          <ul>
-            <li>Owned the Snapchat Ads launch end to end, from first commit to 100% of merchants in under 6 weeks. Rolled it out gradually behind a feature flag with a kill switch, so we could turn it off instantly if anything went wrong.</li>
-            <li>Built the X Ads integration: merchant onboarding, performance reporting, campaign attribution (connecting ad clicks to real sales), and currency conversion so the budget optimizer works for merchants in any currency.</li>
-            <li>Merged 28 PRs in 8 weeks across the ad recommendation engine, Shopify's core Rails monolith, the merchant admin, and the integrations that connect Shopify to external ad platforms.</li>
-            <li>Triaged a recurring production alert for campaigns getting stuck, traced it to the root cause, and fixed it, taking it from 20+ fires a month to zero.</li>
-            <li>Validated launches with SQL analysis on production data, and tested every PR by hand before merging (tophatting, in Shopify speak).</li>
-          </ul>
-
-          <span class="mono sub">Shopify Collective · B2B</span>
-          <p class="blurb">Collective lets Shopify merchants sell each other's products. Suppliers list items, retailers sell them in their own stores, and orders sync between the two automatically.</p>
-          <ul>
-            <li>Working on merchant eligibility for the Collective network: the checks and trust signals that decide which suppliers and retailers can connect, so both sides can trust who they're partnering with.</li>
-          </ul>
-
-          <span class="mono sub">How I work</span>
-          <p class="blurb">I work AI-first. I wrote a custom AGENTS.md that gives coding agents the context they need about our codebase and conventions, and I dispatch several agents in parallel that share context and coordinate with each other. That frees me up to focus on design decisions, reviewing, and testing, and it's a big reason I could ship at this pace as an intern.</p>
-          <div class="stack">
-            <span>Ruby</span><span>Ruby on Rails</span><span>TypeScript</span><span>React</span><span>GraphQL</span><span>SQL</span><span>Git</span><span>AI Coding Agents</span>
-          </div>
-        </div>
-        <span class="when">Sep 2026 — Present</span>
-      </div>
-
-      <div class="entry reveal">
-        <div class="org">
-          <span class="org-name">TD Bank Group</span>
-          <span class="org-loc">Toronto, ON</span>
-        </div>
-        <div>
-          <h3>Data Engineer Intern</h3>
-          <ul>
-            <li>Migrated Small Business Banking reporting from legacy SAS to a modular cloud-based PySpark framework across 6 domains.</li>
-            <li>Built source-to-target mappings across 3 data platforms and 3 PySpark pipelines (monthly reporting, strategy, decisioning) on a shared transformation layer.</li>
-            <li>Designed a 5-layer data quality validation strategy reconciling SAS and PySpark outputs on record counts, KPIs, and calculated measures.</li>
-            <li>Presented the modernization roadmap to cross-functional stakeholders and senior leadership.</li>
-          </ul>
-          <div class="stack">
-            <span>Python</span><span>SQL</span><span>PySpark</span><span>SAS</span><span>Databricks</span><span>Git</span>
-          </div>
-        </div>
-        <span class="when">May 2026 — Aug 2026</span>
-      </div>
-
-      <div class="entry reveal">
-        <div class="org">
-          <span class="org-name">CIBC Capital Markets</span>
-          <span class="org-loc">Toronto, ON</span>
-        </div>
-        <div>
-          <h3>Global Markets Analyst Intern <span class="role">Technology</span></h3>
-          <ul>
-            <li>Engineered Python automation and data-processing pipelines using modular design patterns to reduce execution time of several recurring processes from 30–60 minutes to under 3 minutes.</li>
-            <li>Traced cross-border payment failures and vendor error codes, driving an analysis with Visa that improved failure-rate tracking and client reporting.</li>
-            <li>Presented product capabilities to a large enterprise client, and authored technical documentation and training for internal and external stakeholders.</li>
-            <li>Built dashboards to track KPIs and visualize FX rate trends against competitors, improving monitoring and market visibility.</li>
-          </ul>
-          <div class="stack">
-            <span>Python</span><span>Selenium</span><span>pandas</span><span>Power BI</span><span>SQL</span><span>APIs</span>
-          </div>
-        </div>
-        <span class="when">Sep 2024 — Aug 2025</span>
-      </div>
-
-      <div class="entry reveal">
-        <div class="org">
-          <span class="org-name">Kundur Research Group</span>
-          <span class="org-loc">U of T &amp; CAMH</span>
-        </div>
-        <div>
-          <h3>Machine Learning Research Intern</h3>
-          <ul>
-            <li>Developed data and feature-processing components within a feature-based multi-task learning pipeline, processing 300K+ accelerometer time-series samples and 1,200+ clinical assessments to predict depression relapse and comorbidities.</li>
-            <li>Engineered 40+ physiological and behavioural features from raw wearable accelerometer data using GGIR outputs (sleep and circadian metrics, activity rhythms), improving label signal quality by ~15%.</li>
-            <li>Built preprocessing workflows (missing-data handling, temporal windowing, scaling), reducing errors by ~18%.</li>
-            <li>Implemented and ran stratified cross-validation experiments to evaluate model robustness across folds.</li>
-            <li>Collaborated directly with psychiatrists to validate feature definitions and refine clinically interpretable inputs.</li>
-          </ul>
-          <div class="stack">
-            <span>Python</span><span>scikit-learn</span><span>pandas</span><span>NumPy</span><span>Matplotlib</span>
-          </div>
-        </div>
-        <span class="when">May 2024 — Sep 2024</span>
-      </div>
-
-      <div class="entry reveal">
-        <div class="org">
-          <span class="org-name">Qatar Computing Research Institute</span>
-          <span class="org-loc">Doha, Qatar</span>
-        </div>
-        <div>
-          <h3>Software Engineer Intern <span class="role">Qatar Foundation</span></h3>
-          <ul>
-            <li>Developed a machine learning pipeline for ActiSLEEP, a personalized physical activity recommendation system, analyzing 1,000+ patient records spanning physical activity, sleep, and health metrics.</li>
-            <li>Implemented k-NN classification and similarity measures (Wasserstein, Euclidean, DTW), achieving ~82% accuracy in clustering patient activity–sleep patterns.</li>
-            <li>Applied Python Optimal Transport to generate personalized plans, supported by histogram and time-series visualizations, enabling healthcare professionals to interpret recommendations efficiently.</li>
-          </ul>
-          <div class="stack">
-            <span>Python</span><span>scikit-learn</span><span>NumPy</span><span>pandas</span><span>Optimal Transport</span>
-          </div>
-        </div>
-        <span class="when">May 2023 — Jul 2023</span>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section id="education">
-    <div class="section-head reveal">
-      <span class="mono">03 — Education</span>
-      <h2>Studies.</h2>
-    </div>
-    <div class="edu reveal">
-      <div class="org">
-        <span class="org-name">University of Toronto</span>
-        <span class="org-loc">Toronto, ON</span>
-      </div>
-      <div>
-        <h3>Honours Bachelor of Science <span class="role">Double Major: Computer Science &amp; Mathematical Sciences · Minor: Statistics</span></h3>
-        <span class="mono label">Relevant Coursework</span>
-        <p>Data Structures &amp; Analysis, Algorithms &amp; Complexity, Operating Systems, Databases, Machine Learning.</p>
-        <span class="mono label">Activities</span>
-        <p>Director of Events, Women in Computer Science (2022–23). Co-founder &amp; Director of Events, Sudanese Student Union (2022–Present). Internal Outreach Coordinator, National Society of Black Engineers (2023–2024).</p>
-      </div>
-      <span class="when">Expected Oct 2027</span>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="section-head reveal">
-      <span class="mono">04 — Selected Work</span>
-      <h2>Things I've built.</h2>
-    </div>
-    <div class="projects">
-      <article class="project reveal">
-        <span class="num">/ 01 · In progress</span>
-        <h3>Bit, a desk robot for macOS</h3>
-        <p>A tiny pixel-art robot that lives on your screen. Bit wanders along the bottom of your desktop, sits, looks around, and chats in speech bubbles with three personality levels: sweet, sassy, and extra. It's a native macOS app where the sprites, pixel font, and animations are all drawn in code, the core logic lives in its own unit-tested package, and it slows its animation on battery to save power.</p>
-        <p>Next up: turning Bit into a productivity sidekick with to-dos, focus sessions, habits, calendar and Notion sync, and a Claude-powered brain.</p>
-        <div class="stack"><span>Swift</span><span>SwiftUI</span><span>AppKit</span><span>XCTest</span></div>
-        <a class="proj-link" href="https://github.com/noorelyass/bit-robot" target="_blank" rel="noopener">View on GitHub ↗</a>
-      </article>
-      <article class="project reveal">
-        <span class="num">/ 02</span>
-        <h3>Painting Classification System</h3>
-        <p>A multi-input classification pipeline combining decision trees for numerical survey features with TF-IDF ridge regression for text responses, reaching 77% accuracy on 1,600+ labeled samples.</p>
-        <div class="stack"><span>Python</span><span>scikit-learn</span><span>TF-IDF</span></div>
-      </article>
-      <article class="project reveal">
-        <span class="num">/ 03</span>
-        <h3>Ride-Sharing Dispatch System</h3>
-        <p>Spatial hashing and priority-based dispatch algorithms matching drivers to riders by ETA and distance, improving assignment efficiency by ~35% under 600+ simulated requests.</p>
-        <div class="stack"><span>Python</span><span>Algorithms</span></div>
-      </article>
-      <article class="project reveal">
-        <span class="num">/ 04</span>
-        <h3>Team Availability Scheduler</h3>
-        <p>A scheduling web app supporting user authentication, contacts, and availability aggregation via PostgreSQL-backed REST APIs. Workflows validated with 100+ simulated submissions.</p>
-        <div class="stack"><span>Java</span><span>PostgreSQL</span><span>REST</span></div>
-      </article>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="section-head reveal">
-      <span class="mono">05 — Skills</span>
-      <h2>The toolkit.</h2>
-    </div>
-
-    <div class="skills-groups">
-
-      <div class="skills-group reveal">
-        <div class="group-head">
-          <h3>Languages</h3>
-          <span class="count">13</span>
-        </div>
-        <div class="cards">
-          <div class="card"><span class="label">Python</span></div>
-          <div class="card"><span class="label">Java</span></div>
-          <div class="card"><span class="label">C++</span></div>
-          <div class="card"><span class="label">JavaScript</span></div>
-          <div class="card"><span class="label">TypeScript</span></div>
-          <div class="card"><span class="label">Ruby</span></div>
-          <div class="card"><span class="label">Swift</span></div>
-          <div class="card"><span class="label">SQL</span></div>
-          <div class="card"><span class="label">C</span></div>
-          <div class="card"><span class="label">R</span></div>
-          <div class="card"><span class="label">Assembly</span></div>
-          <div class="card"><span class="label">Verilog</span></div>
-          <div class="card"><span class="label">VBA</span></div>
-        </div>
-      </div>
-
-      <div class="skills-group reveal">
-        <div class="group-head">
-          <h3>Libraries &amp; Frameworks</h3>
-          <span class="count">14</span>
-        </div>
-        <div class="cards">
-          <div class="card"><span class="label">PyTorch</span></div>
-          <div class="card"><span class="label">scikit-learn</span></div>
-          <div class="card"><span class="label">NumPy</span></div>
-          <div class="card"><span class="label">pandas</span></div>
-          <div class="card"><span class="label">PySpark</span></div>
-          <div class="card"><span class="label">Databricks</span></div>
-          <div class="card"><span class="label">Matplotlib</span></div>
-          <div class="card"><span class="label">Selenium</span></div>
-          <div class="card"><span class="label">Rails</span></div>
-          <div class="card"><span class="label">GraphQL</span></div>
-          <div class="card"><span class="label">React</span></div>
-          <div class="card"><span class="label">SwiftUI</span></div>
-          <div class="card"><span class="label">Django</span></div>
-          <div class="card"><span class="label">HTML / CSS</span></div>
-        </div>
-      </div>
-
-      <div class="skills-group reveal">
-        <div class="group-head">
-          <h3>Concepts</h3>
-          <span class="count">6</span>
-        </div>
-        <div class="cards">
-          <div class="card"><span class="label">Recommendation Systems</span></div>
-          <div class="card"><span class="label">Data Pipelines</span></div>
-          <div class="card"><span class="label">Data Structures &amp; Algorithms</span></div>
-          <div class="card"><span class="label">APIs</span></div>
-          <div class="card"><span class="label">Distributed Systems</span></div>
-          <div class="card"><span class="label">Time-Series Analysis</span></div>
-        </div>
-      </div>
-
-      <div class="skills-group reveal">
-        <div class="group-head">
-          <h3>Spoken Languages</h3>
-          <span class="count">3</span>
-        </div>
-        <div class="cards">
-          <div class="card"><span class="label">English · Fluent</span></div>
-          <div class="card"><span class="label">Arabic · Fluent</span></div>
-          <div class="card"><span class="label">French · B2</span></div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="contact">
-    <div class="reveal">
-      <span class="mono pre">06 — Get in touch</span>
-      <h2>Let's <span class="italic">talk.</span></h2>
-      <a href="mailto:noorrelyass@gmail.com" class="email">noorrelyass@gmail.com</a>
-      <div class="socials">
-        <a href="resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
-        <a href="https://github.com/noorelyass" target="_blank" rel="noopener">GitHub</a>
+      <div class="btns">
+        <a class="primary" href="resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
         <a href="https://linkedin.com/in/noorelyass" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="tel:+14168216323">+1 (416) 821-6323</a>
+        <a href="https://github.com/noorelyass" target="_blank" rel="noopener">GitHub</a>
+        <a href="#contact">Email</a>
       </div>
     </div>
   </section>
 
+  <section class="index-wrap" aria-label="Experience at a glance">
+    <div class="index" id="index">
+        <a class="row" href="#shopify" data-i="0"><span class="num">01</span><span class="rname">Shopify</span></a>
+        <a class="row" href="#td" data-i="1"><span class="num">02</span><span class="rname">TD Bank</span></a>
+        <a class="row" href="#cibc" data-i="2"><span class="num">03</span><span class="rname">CIBC Capital Markets</span></a>
+        <a class="row" href="#camh" data-i="3"><span class="num">04</span><span class="rname">U of T &amp; CAMH</span></a>
+        <a class="row" href="#qcri" data-i="4"><span class="num">05</span><span class="rname">QCRI</span></a>
+    </div>
+    <div class="panel" aria-live="polite">
+      <div class="eyebrow" id="p-kind">Work · Sep 2026 to now</div>
+      <div class="role" id="p-role">Software Engineer Intern, Merchant Marketing</div>
+      <p id="p-teaser">Launched Snapchat Ads in Campaign Autopilot, Shopify’s AI ads engine, to 100% of merchants in under 6 weeks. Now on Shopify Collective (B2B).</p>
+      <a id="p-link" href="#shopify">Read the details ↓</a>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="proj-head">
+      <h2 class="label">Projects</h2>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="Previous projects"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+        <button type="button" id="next" aria-label="Next projects"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+    <div class="track" id="track">
+      <article class="card">
+        <div class="eyebrow">Side project · In progress</div>
+        <h3 class="balloon">Bit, a desk robot for macOS</h3>
+        <p>A tiny pixel-art robot that wanders your desktop and chats in speech bubbles, with three personality levels: sweet, sassy, and extra. Sprites, font and animations are all drawn in code. Next up: to-dos, focus sessions, calendar and Notion sync, and a Claude-powered brain.</p>
+        <div class="foot"><span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">AppKit</span><span class="chip">XCTest</span><a class="gh" href="https://github.com/noorelyass/bit-robot" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="eyebrow">ML</div>
+        <h3 class="balloon">Painting Classification</h3>
+        <p>Decision trees for numeric survey features plus TF-IDF ridge regression for text answers, reaching 77% accuracy on 1,600+ labeled samples.</p>
+        <div class="foot"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">TF-IDF</span></div>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Algorithms</div>
+        <h3 class="balloon">Ride-Sharing Dispatch</h3>
+        <p>Spatial hashing and priority-based dispatch matching drivers to riders by ETA and distance, about 35% more efficient across 600+ simulated requests.</p>
+        <div class="foot"><span class="chip">Python</span></div>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Web</div>
+        <h3 class="balloon">Team Availability Scheduler</h3>
+        <p>A scheduling app with authentication, contacts, and availability aggregation on PostgreSQL-backed REST APIs.</p>
+        <div class="foot"><span class="chip">Java</span><span class="chip">PostgreSQL</span><span class="chip">REST</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 class="label">Experience</h2>
+    <article class="job" id="shopify">
+      <div class="job-head">
+        <h3 class="balloon">Shopify</h3>
+        <div class="meta">Sep 2026 to now · Toronto</div>
+      </div>
+      <div class="job-body">
+        <div class="role">Software Engineer Intern, Merchant Marketing</div>
+        <p class="intro">Merchant Marketing builds the tools merchants use to find customers and grow their sales. I spent my first stretch on Campaign Autopilot and now work on Shopify Collective.</p><div class="group"><div class="eyebrow">Campaign Autopilot · AI-powered ads</div><p class="intro">A merchant sets a budget, and Autopilot decides how to split it across Meta, Microsoft, Snapchat, X, and Shopify Messaging, then creates and runs the campaigns. Under the hood it’s a recommendation problem: the right channels and budget split for each merchant.</p><ul><li>Owned the Snapchat Ads launch end to end, from first commit to 100% of merchants in under 6 weeks, rolled out behind a feature flag with a kill switch.</li><li>Built the X Ads integration: merchant onboarding, performance reporting, campaign attribution, and currency conversion so the budget optimizer works in any currency.</li><li>Merged 28 PRs in 8 weeks across the ad recommendation engine, Shopify’s core Rails monolith, the merchant admin, and the integrations with external ad platforms.</li><li>Triaged a recurring production alert for stuck campaigns, traced the root cause, and took it from 20+ fires a month to zero.</li><li>Validated launches with SQL analysis on production data, and tested every PR by hand before merging (tophatting, in Shopify speak).</li></ul></div><div class="group"><div class="eyebrow">Shopify Collective · B2B</div><p class="intro">Collective lets merchants sell each other’s products: suppliers list items, retailers sell them in their own stores, and orders sync between the two.</p><ul><li>Working on merchant eligibility: the checks and trust signals that decide which suppliers and retailers can connect.</li></ul></div><div class="group"><div class="eyebrow">How I work</div><p class="intro">AI-first. A custom AGENTS.md gives coding agents the context of our codebase, and I dispatch several in parallel that share context and coordinate, so I can focus on design, review, and testing.</p></div>
+        <div class="chips"><span class="chip">Ruby</span><span class="chip">Rails</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">GraphQL</span><span class="chip">SQL</span><span class="chip">AI coding agents</span></div>
+      </div>
+    </article>
+    <article class="job" id="td">
+      <div class="job-head">
+        <h3 class="balloon">TD Bank</h3>
+        <div class="meta">May to Aug 2026 · Toronto</div>
+      </div>
+      <div class="job-body">
+        <div class="role">Data Engineer Intern</div>
+        <div class="group"><ul><li>Migrated Small Business Banking reporting from legacy SAS to a modular cloud-based PySpark framework across 6 domains.</li><li>Built source-to-target mappings across 3 data platforms and 3 PySpark pipelines (monthly reporting, strategy, decisioning) on a shared transformation layer.</li><li>Designed a 5-layer data quality validation strategy reconciling SAS and PySpark outputs on record counts, KPIs, and calculated measures.</li><li>Presented the modernization roadmap to cross-functional stakeholders and senior leadership.</li></ul></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PySpark</span><span class="chip">SAS</span><span class="chip">Databricks</span></div>
+      </div>
+    </article>
+    <article class="job" id="cibc">
+      <div class="job-head">
+        <h3 class="balloon">CIBC Capital Markets</h3>
+        <div class="meta">Sep 2024 to Aug 2025 · Toronto</div>
+      </div>
+      <div class="job-body">
+        <div class="role">Global Markets Analyst Intern, Technology</div>
+        <div class="group"><ul><li>Engineered Python automation and data pipelines that cut several recurring processes from 30 to 60 minutes down to under 3.</li><li>Traced cross-border payment failures and vendor error codes, driving an analysis with Visa that improved failure-rate tracking and client reporting.</li><li>Presented product capabilities to a large enterprise client, and wrote documentation and training for internal and external teams.</li><li>Built dashboards tracking KPIs and FX rate trends against competitors.</li></ul></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Selenium</span><span class="chip">pandas</span><span class="chip">Power BI</span><span class="chip">SQL</span></div>
+      </div>
+    </article>
+    <article class="job" id="camh">
+      <div class="job-head">
+        <h3 class="balloon">U of T &amp; CAMH</h3>
+        <div class="meta">May to Sep 2024 · Kundur Research Group</div>
+      </div>
+      <div class="job-body">
+        <div class="role">Machine Learning Research Intern</div>
+        <div class="group"><ul><li>Built data and feature-processing components in a multi-task learning pipeline over 300K+ accelerometer samples and 1,200+ clinical assessments, predicting depression relapse and comorbidities.</li><li>Engineered 40+ features from raw wearable data (sleep, circadian and activity rhythms), improving label signal quality by about 15%.</li><li>Built preprocessing workflows that reduced errors by about 18%, and ran stratified cross-validation to test robustness.</li><li>Worked directly with psychiatrists to validate feature definitions and keep inputs clinically interpretable.</li></ul></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">pandas</span><span class="chip">NumPy</span></div>
+      </div>
+    </article>
+    <article class="job" id="qcri">
+      <div class="job-head">
+        <h3 class="balloon">QCRI</h3>
+        <div class="meta">May to Jul 2023 · Doha, Qatar</div>
+      </div>
+      <div class="job-body">
+        <div class="role">Software Engineer Intern, Qatar Computing Research Institute</div>
+        <div class="group"><ul><li>Built an ML pipeline for ActiSLEEP, a personalized physical activity recommender, over 1,000+ patient records of activity, sleep, and health data.</li><li>Implemented k-NN with Wasserstein, Euclidean, and DTW similarity, clustering activity and sleep patterns at about 82% accuracy.</li><li>Generated personalized plans with optimal transport, plus visualizations clinicians could read at a glance.</li></ul></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">Optimal Transport</span></div>
+      </div>
+    </article>
+  </section>
+
+  <div class="two">
+    <section>
+      <h2 class="label">Education</h2>
+      <h3>University of Toronto</h3>
+      <div class="degree">Honours BSc, Computer Science &amp; Mathematical Sciences, Statistics minor</div>
+      <div class="meta" style="margin-top: 4px">Graduating Oct 2027</div>
+      <p><span>Coursework:</span> Machine Learning, Data Structures &amp; Analysis, Algorithms &amp; Complexity, Databases, Operating Systems.</p>
+      <p><span>Community:</span> Co-founder &amp; Director of Events, Sudanese Student Union (2022 to now). Director of Events, Women in Computer Science (2022 to 23). Internal Outreach Coordinator, NSBE (2023 to 24).</p>
+    </section>
+    <section>
+      <h2 class="label">Skills</h2>
+      <div class="skill"><div class="k">Languages</div><div>Python, Java, C++, TypeScript, JavaScript, Ruby, Swift, SQL, C, R</div></div><div class="skill"><div class="k">ML &amp; data</div><div>PyTorch, scikit-learn, NumPy, pandas, PySpark, Databricks</div></div><div class="skill"><div class="k">Web &amp; apps</div><div>Rails, React, GraphQL, Django, SwiftUI</div></div><div class="skill"><div class="k">Spoken</div><div>English and Arabic (fluent), French (B2)</div></div>
+    </section>
+  </div>
+
+  <section id="contact">
+    <h2 class="balloon">Let’s talk.</h2>
+    <div class="reach">
+      <a class="email" href="mailto:noorrelyass@gmail.com">noorrelyass@gmail.com</a>
+      <div>
+        <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="https://linkedin.com/in/noorelyass" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/noorelyass" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Noor Elyass</span><span>Toronto, ON</span></footer>
 </div>
 
-<footer>
-  <span class="mono">© 2026 Noor Elyass</span>
-  <span class="mono">Toronto, ON</span>
-</footer>
-
 <script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
+  // Side panel follows whichever company you hover in the index
+  const jobs = [{"id": "shopify", "kind": "Work", "when": "Sep 2026 to now", "role": "Software Engineer Intern, Merchant Marketing", "teaser": "Launched Snapchat Ads in Campaign Autopilot, Shopify’s AI ads engine, to 100% of merchants in under 6 weeks. Now on Shopify Collective (B2B)."}, {"id": "td", "kind": "Work", "when": "May to Aug 2026", "role": "Data Engineer Intern", "teaser": "Moved Small Business Banking reporting from legacy SAS to a cloud PySpark framework across 6 domains."}, {"id": "cibc", "kind": "Work", "when": "Sep 2024 to Aug 2025", "role": "Global Markets Analyst Intern, Technology", "teaser": "Python automation that cut recurring processes from up to an hour to under 3 minutes."}, {"id": "camh", "kind": "Research", "when": "May to Sep 2024", "role": "Machine Learning Research Intern", "teaser": "Features from 300K+ wearable samples to predict depression relapse, built with psychiatrists."}, {"id": "qcri", "kind": "Work", "when": "May to Jul 2023", "role": "Software Engineer Intern, Qatar Computing Research Institute", "teaser": "An ML pipeline for ActiSLEEP, a personalized activity recommendation system."}];
+  const set = (id, v) => { document.getElementById(id).textContent = v; };
+  document.querySelectorAll('#index .row').forEach((row) => {
+    const show = () => {
+      const j = jobs[+row.dataset.i];
+      set('p-kind', j.kind + ' · ' + j.when); set('p-role', j.role); set('p-teaser', j.teaser);
+      document.getElementById('p-link').href = '#' + j.id;
+    };
+    row.addEventListener('mouseenter', show);
+    row.addEventListener('focus', show);
+  });
 
+  // Carousel arrows
+  const track = document.getElementById('track');
+  const step = () => Math.min(440, track.clientWidth * 0.9);
+  document.getElementById('prev').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  document.getElementById('next').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+</script>
 </body>
 </html>
